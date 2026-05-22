@@ -289,6 +289,15 @@ fn paths_equal(a: &Path, b: &Path) -> bool {
     }
 }
 
+/// Resolve the Claude CLI binary, preferring the cccode-patched `ccr` over
+/// stock `claude`. Honors `custom_bin` first, then tries `ccr`, then `claude`.
+pub fn find_claude_cli_binary(custom_bin: Option<&str>) -> Option<PathBuf> {
+    if let Some(found) = find_cli_binary("ccr", custom_bin) {
+        return Some(found);
+    }
+    find_cli_binary("claude", custom_bin)
+}
+
 /// Find a CLI binary using the `which` crate with extended search paths
 /// On Windows, also directly checks for .cmd files in common locations
 pub fn find_cli_binary(name: &str, custom_bin: Option<&str>) -> Option<PathBuf> {
@@ -713,7 +722,7 @@ pub fn get_cli_debug_info(custom_bin: Option<&str>) -> serde_json::Value {
     debug.insert("extraSearchPaths".to_string(), json!(extra_paths_info));
 
     // Try to find claude and codex binaries
-    let claude_found = find_cli_binary("claude", matching_custom_bin(custom_bin, "claude"));
+    let claude_found = find_claude_cli_binary(matching_custom_bin(custom_bin, "claude"));
     let codex_found = find_cli_binary("codex", matching_custom_bin(custom_bin, "codex"));
     debug.insert(
         "claudeFound".to_string(),

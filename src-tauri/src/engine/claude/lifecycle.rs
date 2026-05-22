@@ -319,7 +319,7 @@ impl ClaudeSession {
         let bin = if let Some(ref custom) = self.bin_path {
             custom.clone()
         } else {
-            crate::backend::app_server::find_cli_binary("claude", None)
+            crate::backend::app_server::find_claude_cli_binary(None)
                 .map(|path| path.to_string_lossy().to_string())
                 .unwrap_or_else(|| "claude".to_string())
         };
