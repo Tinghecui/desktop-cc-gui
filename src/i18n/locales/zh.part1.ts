@@ -1653,6 +1653,7 @@ const zhPart1 = {
         xiaomi: "Xiaomi MiMo",
         qwen: "阿里千问",
         openrouter: "OpenRouter",
+        cccodeRelay: "cccode Relay (自建中转)",
       },
       codexDialog: {
         addTitle: "添加 Codex 供应商",

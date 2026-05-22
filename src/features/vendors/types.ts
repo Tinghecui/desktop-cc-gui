@@ -226,4 +226,12 @@ export const CLAUDE_PROVIDER_PRESETS: ClaudeProviderPreset[] = [
       ANTHROPIC_DEFAULT_OPUS_MODEL: "anthropic/claude-opus-4.5",
     },
   },
+  {
+    id: "cccode_relay",
+    nameKey: "settings.vendor.presets.cccodeRelay",
+    env: {
+      ANTHROPIC_BASE_URL: "",
+      ANTHROPIC_AUTH_TOKEN: "",
+    },
+  },
 ];

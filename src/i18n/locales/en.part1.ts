@@ -1649,6 +1649,7 @@ const enPart1 = {
         xiaomi: "Xiaomi MiMo",
         qwen: "Qwen",
         openrouter: "OpenRouter",
+        cccodeRelay: "cccode Relay (Self-hosted)",
       },
       codexDialog: {
         addTitle: "Add Codex Provider",
